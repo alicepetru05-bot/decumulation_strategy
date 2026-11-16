@@ -23,7 +23,6 @@ WD_MIN, WD_MAX = 0.03, 0.12  # the bounds on the withdrawal rate (as in Config)
 
 
 def withdrawal_rate(obs):
-    """Spread (1 - EPS) of the current wealth evenly over the years that are left."""
     years_left = obs.n_years - obs.year  # n(t) = T - t
     return torch.clamp((1.0 - EPS) * obs.wealth / years_left, WD_MIN, WD_MAX)
 

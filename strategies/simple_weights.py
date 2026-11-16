@@ -1,15 +1,17 @@
 """Simple portfolio weights from the returns seen so far.
 
-The rule in words
------------------
+What we are doing:
 1. For every asset, estimate what it earns per year (after inflation). We start from its
    long-run average on the train scenarios and update it every year with the returns seen
-   so far in the scenario. The long-run average counts as ``prior_years`` years of data.
+   so far in the scenario (clearly firt years we don't have much to rely on). The long-run average 
+   counts as ``prior_years`` years of data.
 2. Give every asset a score: expected return divided by volatility ("how much it earns per
-   unit of risk"). Assets with a negative expected return get score 0.
+   unit of risk"). Assets with a negative expected return get score 0--> we divided for the volaitility beacuse 
+   if we observe that a stock is fluctuating too much we want to reduce the weights on it 
 3. The weights are the scores, rescaled so that they sum to 1.
 4. Trading costs 0.5%, so we keep the portfolio we already hold unless we would have to
-   trade more than ``rebalance_threshold`` (0.10 = move 5% of the portfolio).
+   trade more than ``rebalance_threshold`` (0.10 = move 5% of the portfolio)--> we want to make a change just if there 
+   is a singificant diffeence between the portfolio we have and the one we want to have 
 
 In formulas, in year t:
 
@@ -33,8 +35,12 @@ class SimpleWeights:
 
     def fit(self, train):
         """Long-run average real return and volatility of every asset, over all train years and scenarios."""
+        """ Yearly returns corrected for inflation, one row per (year, scenario) pair and one
+        column per asset: with 30 years and 100 scenarios this is a table of 3000 x 7."""
         r = real_returns(train.returns, train.inflation).reshape(-1, train.n_assets)  # (T*N, A)
+        """" Per asset: the plain average of its 3000 yearly real returns ..."""
         self.long_run_mean = r.mean(dim=0)
+        """ ...and their standard deviation (how much a yearly return typically differs from that average)."""
         self.volatility = r.std(dim=0)
 
     def target_weights(self, obs):

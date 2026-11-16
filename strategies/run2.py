@@ -2,7 +2,7 @@
 
 Approach
 --------
-Allocation: fixed, as in Bengen: 50% US equity and 50% US Treasury 5Y, rebalanced every year.
+Allocation: fixed 100% to US equity 
 
 Withdrawal: every year, spend the remaining wealth evenly over the remaining years:
 
@@ -10,8 +10,8 @@ Withdrawal: every year, spend the remaining wealth evenly over the remaining yea
     rate(t) = (1 - EPS) * W(t) / n(t)
 
 Two safeguards:
-  - the buffer (1 - EPS): in the last year n = 1, so W/n = W; the simulator counts
-    "wealth - rate <= 0" as ruin and charges the rebalancing cost first, so we keep a small buffer;
+  - the buffer (1 - EPS):  wee keep a small buffer because otherwise in the last year the withdraw would 
+  be equal to the final wealth without it, but we don't want to arrive at exactly zero in the end--> we want to keep a protection thanks to this EPS
   - clip to [3%, 12%] of the initial capital (the simulator clips to this range as well).
 
 So:  rate(t) = clip( (1 - EPS) * W(t) / n(t), 0.03, 0.12 )
