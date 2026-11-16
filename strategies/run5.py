@@ -18,7 +18,7 @@ from strategies.simple_weights import SimpleWeights
 
 PRIOR_YEARS = 10.0  # the long-run averages count as this many years of observed returns
 REBALANCE_THRESHOLD = 0.10  # only trade if we would trade more than this (0.10 = move 5% of the portfolio)
-EPS = 0.05  # cushion: the fraction of the wealth that we do not plan to spend
+EPS = 0.01  # cushion: the fraction of the wealth that we do not plan to spend
 WD_MIN, WD_MAX = 0.03, 0.12  # the bounds on the withdrawal rate (as in Config)
 
 
